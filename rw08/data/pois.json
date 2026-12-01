@@ -310,17 +310,5 @@
   "sumber": "Geoportal Kota Yogyakarta",
   "lat": -7.7975374,
   "lon": 110.3811508
- },
- {
-  "no": 27,
-  "nama": "Tifosi Futsal",
-  "kat": "Lainnya",
-  "warna": "#0e7490",
-  "dalam": true,
-  "foto": "",
-  "alamat": "",
-  "sumber": "OpenStreetMap",
-  "lat": -7.7992105,
-  "lon": 110.3811675
  }
 ]
