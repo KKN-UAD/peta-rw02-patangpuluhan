@@ -26,7 +26,7 @@ J = lambda *p: os.path.join(BASE, *p)
 plt.rcParams["font.family"] = ["Arial", "Liberation Sans", "DejaVu Sans"]
 
 if len(sys.argv) < 2:   # jalankan semua ukuran x kedua mode
-    for u in ("75x45",):
+    for u in ("75x45", "120x80"):
         for m in ("vektor", "citra"):
             subprocess.run([sys.executable, __file__, m], check=True, env={**os.environ, "UKURAN": u})
     sys.exit()
@@ -34,13 +34,14 @@ MODE = sys.argv[1]
 CITRA = MODE == "citra"
 
 # ------------------------------------------------------------------ konfigurasi
-UKURAN = os.environ.get("UKURAN", "75x45")   # ukuran cetak: "75x45", "80x60" atau "120x90"
+UKURAN = os.environ.get("UKURAN", "75x45")   # ukuran cetak: "75x45", "120x80", "80x60" atau "120x90"
 SKALA_CETAK = None                    # skala di kertas cetak; None = otomatis (batas RW + kelurahan masuk semua)
 # Layout dirancang di "kanvas desain" lalu diperkecil F kali ke ukuran cetak (teks & simbol ikut proporsional).
 PRESET = {
     "120x90": dict(page=(120.0, 90.0), F=1.0, FW=15.6, FH=14.0, TH=13.2, SH=10.6, PL=1.45, TTD_H=7.0, SRH=6.0),
     "80x60":  dict(page=(120.0, 90.0), F=2 / 3, FW=15.6, FH=14.0, TH=13.2, SH=10.6, PL=1.45, TTD_H=7.0, SRH=6.0),
     "75x45":  dict(page=(125.0, 75.0), F=0.6, FW=14.6, FH=10.6, TH=10.6, SH=8.8, PL=1.05, TTD_H=4.8, SRH=4.9),
+    "120x80": dict(page=(120.0, 80.0), F=1.0, FW=14.2, FH=11.6, TH=11.4, SH=9.4, PL=1.12, TTD_H=5.2, SRH=5.2),
 }[UKURAN]
 PAGE_W, PAGE_H = PRESET["page"]; F = PRESET["F"]
 TOP, BOT = PAGE_H - 3.6, 4.0 if F == 1 else 3.6
@@ -532,7 +533,7 @@ page.add_patch(Polygon([(nx, ny + 3.6 * a), (nx + 1.8 * a, ny - 2.6 * a), (nx, n
 page.text(nx, ny + 4.0 * a, "U", ha="center", va="bottom", fontsize=24, fontweight="bold")
 page.text(PX + 18.4, SY - 1.9, f"SKALA 1 : {SKALA_CETAK:,}".replace(",", "."), ha="center", va="center", fontsize=20, fontweight="bold")
 # panjang segmen = angka bulat (meter) yang mendekati 4 cm di kanvas
-seg_m = min((10, 20, 25, 50, 60, 75, 100, 150, 200, 250, 500), key=lambda v: abs(v / (SKALA / 100) - 4.0))
+seg_m = min([v for v in (10, 20, 25, 30, 40, 50, 60, 75, 100, 150, 200, 250, 500) if v / (SKALA / 100) <= 4.4] or [10], key=lambda v: abs(v / (SKALA / 100) - 4.0))   # 4 segmen harus muat di panel
 bx, by, seg = PX + 10.2, SY - 4.6, seg_m / (SKALA / 100)
 for i in range(4):
     page.add_patch(Rectangle((bx + i * seg, by), seg, 0.55, fc=INK if i % 2 == 0 else "white", ec=INK, lw=1.2))

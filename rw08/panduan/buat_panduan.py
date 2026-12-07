@@ -32,7 +32,7 @@ LANGKAH = [
         "<i>(contoh tampilan jendelanya)</i>",
     ], "07_kirim_update"),
     ("3", "ambil pdf nya", [
-        "pas beres, folder <b>banner</b> kebuka sendiri. isinya 2 pdf ukuran 75x45 cm:",
+        "pas beres, folder <b>banner</b> kebuka sendiri. isinya 4 pdf: ukuran <b>75x45</b> cm dan <b>120x80</b> cm, masing-masing 2 versi:",
         "<b>..._citra.pdf</b> pakai latar citra satelit, <b>..._vektor.pdf</b> latar peta biasa. pilih salah satu buat dicetak.",
         "kalau gak ada editan, klik kirim_update.bat aja, dia cuma download banner yang terbaru.",
         "<i>(contoh hasil banner)</i>",
